@@ -43,6 +43,7 @@ O relatório de cobertura do JaCoCo fica em `target/site/jacoco/index.html`.
 
 ## Outros arquivos
 
+- `Relatorio-Teste-de-Software.pdf`: relatório com as 10 questões
 - `diagrama-classes.mdj`: diagrama de classes (StarUML)
 - `Metricas.xlsx`: métricas CK e Lorenz & Kidd
 - `COMPLEXIDADE_CICLOMATICA.md`: complexidade de McCabe e o que testar mais
