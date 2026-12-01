@@ -41,15 +41,15 @@ public class DadosIniciais implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        Condominio condominio = new Condominio("Residencial Aurora", new Regras());
+        Condominio condominio = new Condominio("Residencial Bela Vista", new Regras());
         condominio.addBloco(criarBloco("A", 4, 2));
         condominio.addBloco(criarBloco("B", 3, 2));
         banco.setCondominio(condominio);
 
         String[] nomes = {
-                "Marina Duarte", "Rafael Okamoto", "Lívia Campos", "Otávio Nunes",
-                "Joana Alencar", "Caio Ferraz", "Tereza Vasconcelos", "Gustavo Lins",
-                "Ícaro Menezes", "Clara Bittencourt", "Vera Antunes", "Henrique Sato", "Paula Gouveia"
+                "Maria Silva", "João Santos", "Ana Souza", "Pedro Oliveira",
+                "Juliana Lima", "Lucas Pereira", "Fernanda Costa", "Carlos Rodrigues",
+                "Patrícia Almeida", "Rafael Gomes", "Camila Ribeiro", "Bruno Carvalho", "Aline Martins"
         };
         int i = 0;
         for (Unidade unidade : condominio.getUnidades()) {
@@ -79,7 +79,7 @@ public class DadosIniciais implements CommandLineRunner {
         silencioService.pedir(unidade("A-102"), MotivoSilencio.TRABALHO, hoje.plusDays(1).atTime(14, 0),
                 hoje.plusDays(1).atTime(16, 0), "Entrevista online");
 
-        eventoService.agendar(unidade("A-201"), TipoEvento.FESTA, "Aniversário da Lívia", sabado.atTime(20, 0), sabado.atTime(23, 30), 85);
+        eventoService.agendar(unidade("A-201"), TipoEvento.FESTA, "Aniversário da Ana", sabado.atTime(20, 0), sabado.atTime(23, 30), 85);
         eventoService.agendar(unidade("B-101"), TipoEvento.REFORMA, "Troca do piso", diaUtil.atTime(9, 0), diaUtil.atTime(12, 0), 90);
 
         LocalDate ontem = hoje.minusDays(1);

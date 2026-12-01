@@ -78,7 +78,7 @@ class AgendarEventoFuncionalTest {
 
     @Test
     void caso1_agendaEventoValido() throws IOException {
-        preencher("A-302 - Caio Ferraz", "Ensaio musical", "Ensaio da banda",
+        preencher("A-302 - Lucas Pereira", "Ensaio musical", "Ensaio da banda",
                 "2030-01-09T18:00", "2030-01-09T20:00", "75");
         enviar("caso1-sucesso");
 
@@ -88,7 +88,7 @@ class AgendarEventoFuncionalTest {
 
     @Test
     void caso2_fimAntesDoInicio() throws IOException {
-        preencher("A-101 - Marina Duarte", "Festa", "Festa errada",
+        preencher("A-101 - Maria Silva", "Festa", "Festa errada",
                 "2030-01-09T20:00", "2030-01-09T19:00", "70");
         enviar("caso2-fim-antes-do-inicio");
 
@@ -97,7 +97,7 @@ class AgendarEventoFuncionalTest {
 
     @Test
     void caso3_reformaNoDomingo() throws IOException {
-        preencher("B-101 - Ícaro Menezes", "Reforma", "Quebrar parede",
+        preencher("B-101 - Patrícia Almeida", "Reforma", "Quebrar parede",
                 "2030-01-06T09:00", "2030-01-06T11:00", "90");
         enviar("caso3-reforma-domingo");
 
@@ -106,7 +106,7 @@ class AgendarEventoFuncionalTest {
 
     @Test
     void caso4_volumeAcimaDoMaximo() throws IOException {
-        preencher("A-102 - Rafael Okamoto", "Festa", "Show de rock",
+        preencher("A-102 - João Santos", "Festa", "Show de rock",
                 "2030-01-09T15:00", "2030-01-09T17:00", "106");
         enviar("caso4-volume-alto");
 
@@ -115,8 +115,8 @@ class AgendarEventoFuncionalTest {
 
     @Test
     void caso5_saldoInsuficiente() throws IOException {
-        // a Lívia (A-201) ja gastou quase tudo na festa dos dados iniciais
-        preencher("A-201 - Lívia Campos", "Festa", "Outra festa",
+        // a Ana (A-201) ja gastou quase tudo na festa dos dados iniciais
+        preencher("A-201 - Ana Souza", "Festa", "Outra festa",
                 "2030-01-09T18:00", "2030-01-09T22:00", "80");
         enviar("caso5-saldo-insuficiente");
 
@@ -125,7 +125,7 @@ class AgendarEventoFuncionalTest {
 
     @Test
     void caso6_eventoNoPassado() throws IOException {
-        preencher("A-401 - Tereza Vasconcelos", "Mudança", "Mudança atrasada",
+        preencher("A-401 - Fernanda Costa", "Mudança", "Mudança atrasada",
                 "2020-03-10T09:00", "2020-03-10T12:00", "70");
         enviar("caso6-passado");
 

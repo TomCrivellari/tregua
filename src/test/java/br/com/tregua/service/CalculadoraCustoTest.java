@@ -54,7 +54,6 @@ class CalculadoraCustoTest {
         return LocalDateTime.of(2030, 1, 8, hora, minuto);
     }
 
-
     @Test
     void fimIgualInicio() {
         Cotacao c = calcular(TipoEvento.FESTA, terca(14, 0), terca(14, 0), 60);
@@ -131,7 +130,6 @@ class CalculadoraCustoTest {
         assertFalse(c.isBloqueada());
         assertEquals(12, c.getValor());
     }
-
 
     @Test
     void festaUmaHora() {

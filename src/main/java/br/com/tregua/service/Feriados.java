@@ -7,6 +7,7 @@ import java.time.MonthDay;
 import java.util.List;
 
 // feriados nacionais de data fixa
+// TODO: carnaval, sexta santa e corpus christi mudam todo ano, ficaram de fora
 @Component
 public class Feriados {
 

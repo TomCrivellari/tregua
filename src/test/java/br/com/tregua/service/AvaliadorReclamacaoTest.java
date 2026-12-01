@@ -40,7 +40,7 @@ class AvaliadorReclamacaoTest {
         Bloco bloco = new Bloco("A");
         alvo = bloco.criarUnidade(2, 1);
         outra = bloco.criarUnidade(2, 2);
-        autor = new Morador("Caio", "caio@email.com", bloco.criarUnidade(1, 1));
+        autor = new Morador("Lucas", "lucas@email.com", bloco.criarUnidade(1, 1));
     }
 
     private Reclamacao julgar(LocalDateTime quando, int reincidencias) {

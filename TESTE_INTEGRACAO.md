@@ -1,52 +1,51 @@
-# Atividade 10 — Teste de Integração (FI e FIT)
+# Teste de integração (questão 10)
 
-Aplicação da técnica de ordenação de classes para teste de integração da apostila (Fator de Influência — **FI** e Fator de Influência Tardia — **FIT**) ao projeto Trégua. A planilha completa está em [TesteIntegracao.xlsx](TesteIntegracao.xlsx).
+Usamos a técnica da apostila com FI e FIT. As contas completas estão na `TesteIntegracao.xlsx`.
 
-## 1. Técnica
+- FI: quantas classes dependem diretamente da classe.
+- FIT: soma do FI das classes de que ela depende e que ainda não foram integradas. Quanto maior, mais tarde ela entra.
 
-- **FI**: número de classes que dependem diretamente da classe (serão integradas depois dela).
-- **FIT**: soma dos FI das classes de que ela depende diretamente (ainda não integradas). Quanto maior o FIT, mais tarde a classe é integrada.
-- **Processo**: integrar primeiro as classes com `FIT = 0`; remover as integradas, recalcular o FIT das demais e repetir até integrar todas. Quando só restam classes em ciclo (nenhuma com `FIT = 0`), integra-se a de menor FIT usando **stubs** para seus servidores pendentes.
-- **Fonte das relações**: diagrama de classes [diagrama-classes.mdj](diagrama-classes.mdj) (23 classes; enumerações não entram, como em `Metricas.xlsx`). Critérios de precedência: Todo-Parte, Navegabilidade e Dependência. Associações sem navegabilidade definida são tratadas como bidirecionais.
+A cada iteração entram as classes com FIT = 0 e o FIT das outras é recalculado. Se só sobrar ciclo (ninguém com FIT = 0), entra a de menor FIT e o que falta dela vira stub.
 
-## 2. FI de cada classe
+As relações foram tiradas do diagrama de classes (`diagrama-classes.mdj`), 23 classes sem os enums. Associação sem navegabilidade foi considerada nos dois sentidos.
 
-| Classe | FI | Clientes (classes que dependem dela) |
-| :--- | :---: | :--- |
-| `BancoDeDados` | 7 | EventoService, SilencioService, ReclamacaoService, HomeController, EventoController, SilencioController, ReclamacaoController |
-| `Unidade` | 6 | Bloco, Morador, Evento, PedidoSilencio, Medicao, Reclamacao |
-| `Morador` | 3 | Unidade, Reclamacao, BancoDeDados |
-| `Bloco` | 2 | Condominio, Unidade |
-| `Condominio`, `Carteira`, `Transacao`, `Regras`, `Evento`, `PedidoSilencio`, `Medicao`, `Reclamacao`, `Feriados`, `CalculadoraCusto`, `AvaliadorReclamacao`, `EventoService`, `SilencioService`, `ReclamacaoService` | 1 | uma classe cliente cada |
-| `Cotacao`, `HomeController`, `EventoController`, `SilencioController`, `ReclamacaoController` | 0 | nenhuma |
+## FI
 
-## 3. Iterações (FIT = 0 ⇒ integra)
+| Classe | FI | Quem depende dela |
+| --- | :---: | --- |
+| BancoDeDados | 7 | os 3 services e os 4 controllers |
+| Unidade | 6 | Bloco, Morador, Evento, PedidoSilencio, Medicao, Reclamacao |
+| Morador | 3 | Unidade, Reclamacao, BancoDeDados |
+| Bloco | 2 | Condominio, Unidade |
+| Condominio, Carteira, Transacao, Regras, Evento, PedidoSilencio, Medicao, Reclamacao, Feriados, CalculadoraCusto, AvaliadorReclamacao e os 3 services | 1 | uma classe cada |
+| Cotacao e os 4 controllers | 0 | ninguém |
 
-| Iteração | Classes integradas | Observação |
-| :---: | :--- | :--- |
-| 1 | `AvaliadorReclamacao`, `Feriados`, `Regras`, `Transacao`, `Cotacao` | Folhas, `FIT = 0` |
-| 2 | `CalculadoraCusto`, `Carteira` | Servidores (`Feriados`, `Transacao`) já integrados |
-| 3 | `Unidade` | Ciclo `Bloco ↔ Unidade ↔ Morador`: nenhuma classe com `FIT = 0`; menor FIT do ciclo é `Unidade` (`FIT = 5`) ⇒ **stubs** |
-| 4 | `Morador`, `Bloco`, `Evento`, `Medicao`, `PedidoSilencio` | `Unidade` real disponível; stubs substituídos |
-| 5 | `Condominio`, `Reclamacao` | |
-| 6 | `BancoDeDados` | |
-| 7 | `EventoService`, `ReclamacaoService`, `SilencioService`, `HomeController` | |
-| 8 | `EventoController`, `ReclamacaoController`, `SilencioController` | |
+## Iterações
 
-## 4. Ordem de construção/integração (23 passos)
+| Iteração | Entram | Obs. |
+| :---: | --- | --- |
+| 1 | AvaliadorReclamacao, Feriados, Regras, Transacao, Cotacao | não dependem de ninguém |
+| 2 | CalculadoraCusto, Carteira | Feriados e Transacao já entraram |
+| 3 | Unidade | ciclo Bloco / Unidade / Morador, ninguém com FIT 0. Unidade tem o menor FIT (5), entra com stubs |
+| 4 | Morador, Bloco, Evento, Medicao, PedidoSilencio | stubs trocados pelas classes reais |
+| 5 | Condominio, Reclamacao | |
+| 6 | BancoDeDados | |
+| 7 | EventoService, ReclamacaoService, SilencioService, HomeController | |
+| 8 | EventoController, ReclamacaoController, SilencioController | |
 
-1. `AvaliadorReclamacao` → 2. `Feriados` → 3. `Regras` → 4. `Transacao` → 5. `Cotacao` → 6. `CalculadoraCusto` → 7. `Carteira` → 8. **`Unidade`** (com `StubBloco` e `StubMorador`) → 9. `Morador` → 10. `Bloco` → 11. `Evento` → 12. `Medicao` → 13. `PedidoSilencio` → 14. `Condominio` → 15. `Reclamacao` → 16. `BancoDeDados` → 17. `EventoService` → 18. `ReclamacaoService` → 19. `SilencioService` → 20. `HomeController` → 21. `EventoController` → 22. `ReclamacaoController` → 23. `SilencioController`
+## Ordem (23 passos)
 
-**Total de stubs: 2 · Tamanho: 23 classes.**
+1 AvaliadorReclamacao, 2 Feriados, 3 Regras, 4 Transacao, 5 Cotacao, 6 CalculadoraCusto, 7 Carteira, 8 Unidade (com StubBloco e StubMorador), 9 Morador, 10 Bloco, 11 Evento, 12 Medicao, 13 PedidoSilencio, 14 Condominio, 15 Reclamacao, 16 BancoDeDados, 17 EventoService, 18 ReclamacaoService, 19 SilencioService, 20 HomeController, 21 EventoController, 22 ReclamacaoController, 23 SilencioController.
 
-## 5. Stubs necessários
+## Stubs
 
-| Stub | Substitui | Criado no passo | Substituído no passo | O que simula |
-| :--- | :--- | :---: | :---: | :--- |
-| `StubBloco` | `Bloco` | 8 (`Unidade`) | 10 (`Bloco` real) | `getNome()` com valor fixo e instância usada na comparação de `Unidade.distancia()` |
-| `StubMorador` | `Morador` | 8 (`Unidade`) | 9 (`Morador` real) | Objeto guardado/devolvido por `Unidade.setMorador()` / `getMorador()` |
+Só 2:
 
-O ciclo `Bloco ↔ Unidade ↔ Morador` é o único que exige stubs: `Bloco` (todo) precisa de `Unidade` (parte), `Unidade` guarda referência ao `Bloco`, e `Morador` ↔ `Unidade` se referenciam mutuamente. As camadas `repository`, `service` e `controller` são integradas sem stubs, e cada passo é disparado por um driver (teste JUnit).
+| Stub | No lugar de | Criado no passo | Sai no passo | O que faz |
+| --- | --- | :---: | :---: | --- |
+| StubBloco | Bloco | 8 | 10 | getNome() fixo; a instância serve para a Unidade.distancia() comparar o bloco |
+| StubMorador | Morador | 8 | 9 | só é guardado no setMorador() e devolvido no getMorador() |
 
-> [!NOTE]
-> A análise segue o diagrama de classes, como na apostila. Dependências existentes só no código (por exemplo `CalculadoraCusto` usando `Evento`, `Regras` e `PedidoSilencio`, ou `Relogio`) não constam no diagrama; pelo código lido elas não criam novos ciclos.
+O resto (repository, service e controller) entra sem stub. Em cada passo o teste JUnit faz o papel de driver.
+
+Obs.: a análise foi feita pelo diagrama. No código a CalculadoraCusto também usa Evento, Regras, PedidoSilencio e Relogio, que não aparecem no diagrama. Conferimos e isso não cria ciclo novo.

@@ -14,6 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 // guarda tudo em memoria, os dados somem quando reinicia
+// TODO: trocar por um banco de verdade (H2 ou MySQL)
 @Component
 public class BancoDeDados {
 
@@ -25,7 +26,7 @@ public class BancoDeDados {
     private List<Medicao> medicoes = new ArrayList<>();
     private long ultimoId = 0;
 
-    public synchronized Long novoId() {
+    public Long novoId() {
         ultimoId++;
         return ultimoId;
     }
